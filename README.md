@@ -1,78 +1,63 @@
-# Student Silent Detector: Frontend
+# Student Silent Dropout Detector – Backend
 
-React dashboard for the **Student Silent Detector**, an AI-based early warning system that spots disengaged students from behavioral data and alerts teachers in time to step in.
+AI-driven early warning system that identifies disengaged ("silent") students from behavioural data and
+raises real-time alerts so staff can intervene early.
 
-The Python side (Pandas, Scikit-learn, Transformers for NLP) scores each student's engagement. This frontend shows those scores to teachers and counselors.
+**Stack:** Python · FastAPI · Scikit-learn · Pandas · NLP (Hugging Face Transformers) · Streamlit · ReactJS (frontend)
 
-## What it does
+## Features
+- Gradient Boosting model predicting dropout probability (LOW / MEDIUM / HIGH risk)
+- Transformer-based sentiment analysis (DistilBERT) of student feedback as a model feature
+- Explainable reasons for every prediction (low attendance, missed assignments, etc.)
+- Real-time alerts via WebSocket (`/ws/alerts`), SQLite storage, optional email
+- REST API for the React frontend + Streamlit dashboard for staff
 
-- Class overview: how many students are silent, drifting or engaged
-- Student table with an 8-week engagement trend, score, change and last-active time
-- Search, status and class filters, plus sorting by lowest score or biggest drop
-- Live alerts when a student's score falls into the silent range
-- Student detail panel: weekly signals (logins, on-time work, forum posts), tone of recent messages from the NLP model, and a suggested next step
-- "Mark as contacted" so the team knows who has already been reached
-- Keyboard accessible, responsive down to mobile, respects reduced motion
+## Structure
+```
+backend/
+├── app/
+│   ├── main.py            # FastAPI routes + WebSocket
+│   ├── config.py          # settings / thresholds
+│   ├── schemas.py         # request/response models
+│   └── services/
+│       ├── features.py    # feature engineering
+│       ├── nlp_sentiment.py  # Transformer sentiment (lexicon fallback)
+│       ├── risk_model.py  # prediction + explanations
+│       └── alerts.py      # SQLite, WebSocket, email
+├── ml/
+│   ├── generate_data.py   # synthetic dataset
+│   └── train.py           # model training
+├── tests/test_api.py
+├── streamlit_app.py       # staff dashboard
+├── requirements.txt
+└── .env.example
+```
 
-## Tech stack
-
-React 18, Vite, plain CSS. No UI library and no chart library: the trend charts are hand-written SVG.
-
-## Getting started
-
+## Setup
 ```bash
-npm install
+python -m venv venv && source venv/bin/activate      # Windows: venv\Scripts\activate
+pip install -r requirements.txt
 cp .env.example .env
-npm run dev
+python -m ml.generate_data     # create sample data/students.csv
+python -m ml.train             # train + save model
+uvicorn app.main:app --reload  # API at http://localhost:8000/docs
+streamlit run streamlit_app.py # dashboard
+pytest                         # tests
 ```
 
-Open http://localhost:5173. It runs on built-in sample data by default (`VITE_USE_MOCK=true`), and simulates a new alert every 15 seconds so you can see the live behavior.
+## API
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Health check |
+| POST | `/predict` | Risk for one student (JSON) |
+| POST | `/predict/batch` | Upload CSV, risk for all + alerts |
+| GET | `/alerts` | List open alerts |
+| PATCH | `/alerts/{id}/resolve` | Mark alert handled |
+| WS | `/ws/alerts` | Live alert stream |
 
-## Connecting the Python backend
+## CSV columns
+`student_id, name, attendance_rate, login_frequency, assignment_submission_rate, avg_grade, grade_trend,
+days_since_last_login, forum_posts, feedback_text`
 
-Set `VITE_USE_MOCK=false` in `.env` and point `VITE_API_URL` / `VITE_WS_URL` at your backend. The frontend expects:
-
-| Endpoint | Purpose |
-| --- | --- |
-| `GET /api/students` | List of students (shape below) |
-| `POST /api/students/:id/contacted` | Mark a student as contacted |
-| `WS /ws/updates` | Pushes `{ "studentId": "s01", "score": 28 }` when a score changes |
-
-```json
-{
-  "id": "s01",
-  "name": "Student name",
-  "className": "CSE-A",
-  "weekly": [78, 74, 70, 61, 48, 39, 31, 24],
-  "logins7d": 1,
-  "onTime": 0.2,
-  "forumPosts": 0,
-  "sentiment": -0.52,
-  "lastActiveDays": 6,
-  "note": "Most recent message text",
-  "contacted": false
-}
-```
-
-`weekly` holds engagement scores from 0 to 100, oldest first. `sentiment` runs from -1 to 1 and comes from the Transformer model.
-
-## Project structure
-
-```
-src/
-  api/          API client with sample-data mode and WebSocket updates
-  components/   Summary, Filters, StudentTable, AlertFeed, StudentDrawer, QuietBars
-  data/         Sample students
-  utils/        Status thresholds and next-step rules
-  App.jsx       State, filtering, live updates
-```
-
-## Status bands
-
-| Score | Status |
-| --- | --- |
-| Below 35 | Silent |
-| 35 to 59 | Drifting |
-| 60 and above | Engaged |
-
-Change the cut-offs in `src/utils/risk.js` to match your model.
+Set `USE_TRANSFORMERS=0` in `.env` for a lightweight lexicon sentiment fallback (keep it the same for
+training and serving).
