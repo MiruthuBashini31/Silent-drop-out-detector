@@ -1,0 +1,17 @@
+// Sample data used when VITE_USE_MOCK=true. Shape matches the backend's /api/students response.
+export const MOCK_STUDENTS = [
+  { id: "s01", name: "Karthik Subramanian", className: "CSE-A", weekly: [78, 74, 70, 61, 48, 39, 31, 24], logins7d: 1, onTime: 0.2, forumPosts: 0, sentiment: -0.52, lastActiveDays: 6, note: "I don't think I can catch up on the assignments anymore." },
+  { id: "s02", name: "Diya Raghavan", className: "CSE-A", weekly: [82, 80, 83, 79, 81, 84, 80, 82], logins7d: 9, onTime: 0.95, forumPosts: 4, sentiment: 0.41, lastActiveDays: 0, note: "Could we go over the clustering example once more in class?" },
+  { id: "s03", name: "Mohammed Faizal", className: "CSE-B", weekly: [66, 64, 58, 52, 47, 41, 36, 30], logins7d: 2, onTime: 0.35, forumPosts: 0, sentiment: -0.18, lastActiveDays: 4, note: "Will submit it later." },
+  { id: "s04", name: "Ananya Iyer", className: "CSE-B", weekly: [71, 69, 72, 68, 65, 63, 60, 57], logins7d: 5, onTime: 0.7, forumPosts: 1, sentiment: 0.05, lastActiveDays: 1, note: "Is the deadline for lab 4 still Friday?" },
+  { id: "s05", name: "Rohan Deshmukh", className: "CSE-A", weekly: [90, 88, 91, 87, 89, 92, 90, 88], logins7d: 11, onTime: 1, forumPosts: 6, sentiment: 0.62, lastActiveDays: 0, note: "Shared my notebook for the group project, feedback welcome." },
+  { id: "s06", name: "Sneha Pillai", className: "CSE-C", weekly: [74, 70, 62, 55, 44, 38, 33, 27], logins7d: 1, onTime: 0.25, forumPosts: 0, sentiment: -0.44, lastActiveDays: 8, note: "Everything feels too fast and I am not sure who to ask." },
+  { id: "s07", name: "Vignesh Kumar", className: "CSE-C", weekly: [60, 62, 58, 61, 55, 52, 49, 46], logins7d: 4, onTime: 0.6, forumPosts: 0, sentiment: -0.05, lastActiveDays: 2, note: "Okay, noted." },
+  { id: "s08", name: "Fatima Sheikh", className: "CSE-B", weekly: [85, 83, 86, 84, 82, 85, 87, 86], logins7d: 8, onTime: 0.9, forumPosts: 3, sentiment: 0.33, lastActiveDays: 0, note: "The Transformer lecture was really clear, thank you." },
+  { id: "s09", name: "Arjun Nair", className: "CSE-A", weekly: [69, 66, 64, 58, 54, 50, 45, 41], logins7d: 3, onTime: 0.45, forumPosts: 0, sentiment: -0.22, lastActiveDays: 3, note: "Missed the last two sessions, can someone share the slides?" },
+  { id: "s10", name: "Lakshmi Priya", className: "CSE-C", weekly: [88, 85, 87, 90, 86, 88, 91, 89], logins7d: 10, onTime: 1, forumPosts: 5, sentiment: 0.55, lastActiveDays: 0, note: "Added a summary of today's discussion to the shared doc." },
+  { id: "s11", name: "Imran Basha", className: "CSE-B", weekly: [58, 55, 57, 50, 46, 42, 38, 36], logins7d: 2, onTime: 0.4, forumPosts: 0, sentiment: -0.31, lastActiveDays: 5, note: "Not really sure what is expected for the mini project." },
+  { id: "s12", name: "Meera Krishnan", className: "CSE-A", weekly: [76, 77, 74, 75, 73, 76, 72, 74], logins7d: 7, onTime: 0.85, forumPosts: 2, sentiment: 0.18, lastActiveDays: 1, note: "Submitted. Let me know if the format is wrong." },
+  { id: "s13", name: "Siddharth Rao", className: "CSE-C", weekly: [64, 61, 59, 57, 53, 51, 49, 47], logins7d: 3, onTime: 0.55, forumPosts: 1, sentiment: 0.0, lastActiveDays: 2, note: "I'll try to join the next study group." },
+  { id: "s14", name: "Pooja Venkatesh", className: "CSE-B", weekly: [80, 82, 79, 77, 74, 66, 58, 51], logins7d: 4, onTime: 0.6, forumPosts: 1, sentiment: -0.12, lastActiveDays: 2, note: "Have a lot going on this month, will catch up soon." },
+];
