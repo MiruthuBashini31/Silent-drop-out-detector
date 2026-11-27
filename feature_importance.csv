@@ -1,0 +1,10 @@
+feature,importance,std
+assignment_submission_rate,0.0584,0.0133
+avg_grade,0.0272,0.0109
+engagement_score,0.0216,0.0092
+attendance_rate,0.0168,0.011
+grade_trend,0.0081,0.008
+days_since_last_login,0.0052,0.0064
+login_frequency,0.0049,0.0064
+forum_posts,0.0004,0.0022
+sentiment_score,-0.0002,0.0029

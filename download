@@ -1,9 +1,0 @@
-__pycache__/
-*.pyc
-.env
-venv/
-.venv/
-models/*.joblib
-*.db
-.pytest_cache/
-.ipynb_checkpoints/
